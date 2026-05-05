@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LexVault — Pitch Deck</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #0f172a; color: #ffffff; overflow: hidden; }
+
+    .slide-deck { position: relative; width: 100vw; height: 100vh; }
+    .slide {
+      position: absolute; width: 100%; height: 100%;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      opacity: 0; visibility: hidden; transition: opacity 0.5s ease;
+      padding: 60px 80px;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide-content { width: 100%; max-width: 1200px; }
+
+    /* NAV */
+    .progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: #F59E0B; transition: width 0.4s ease; z-index: 1000; }
+    .nav-controls { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; z-index: 1000; }
+    .nav-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      font-size: 18px; transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.22); }
+    .slide-counter { color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 500; }
+
+    /* SLIDE BACKGROUNDS */
+    .slide-dark  { background: #0f172a; }
+    .slide-navy  { background: #1e3a8a; }
+    .slide-light { background: #f8fafc; color: #1e293b; }
+
+    /* TYPOGRAPHY */
+    .hero-title  { font-size: clamp(36px, 5vw, 72px); font-weight: 900; line-height: 1.05; letter-spacing: -1px; }
+    .section-title { font-size: clamp(28px, 4vw, 56px); font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; }
+    .slide-subtitle { font-size: clamp(16px, 2vw, 22px); font-weight: 500; line-height: 1.5; opacity: 0.9; }
+    .body-text { font-size: clamp(14px, 1.5vw, 18px); line-height: 1.6; opacity: 0.85; }
+    .card-title { font-size: 17px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+    .card-body  { font-size: 14px; color: #cbd5e1; line-height: 1.55; }
+    .gold-text  { color: #fbbf24; }
+    .eyebrow    { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fbbf24; }
+    .eyebrow-slate { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #94a3b8; }
+
+    /* GRIDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* CARDS */
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+
+    .pain-icon {
+      width: 48px; height: 48px;
+      background: rgba(239,68,68,0.12);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .pain-icon svg { width: 22px; height: 22px; color: #f87171; }
+
+    .feat-icon {
+      width: 44px; height: 44px;
+      background: rgba(59,130,246,0.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-icon svg { width: 22px; height: 22px; color: #60a5fa; }
+
+    /* MATH BOX */
+    .math-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .math-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 15px; color: #e2e8f0; }
+    .math-row:last-child { border-bottom: none; }
+    .math-highlight { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); border-radius: 10px; padding: 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* TRUST BADGES */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge-item { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: #1e293b; border: 1px solid #334155; border-radius: 40px; font-size: 13px; font-weight: 500; color: #e2e8f0; }
+
+    /* VERTICAL CARDS */
+    .vertical-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 24px; text-align: center; }
+    .vertical-icon { font-size: 32px; margin-bottom: 10px; }
+    .vertical-name { font-weight: 700; font-size: 14px; color: #f8fafc; }
+    .vertical-sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+
+    /* PRICING CARDS */
+    .price-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 28px; text-align: center; }
+    .price-card.popular { background: #1e3a8a; border: 2px solid #fbbf24; transform: scale(1.04); }
+    .price-name { font-weight: 700; font-size: 16px; color: #e2e8f0; margin-bottom: 2px; }
+    .price-sub { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+    .price-amount { font-size: 36px; font-weight: 900; color: #f8fafc; }
+    .price-period { font-size: 14px; font-weight: 400; color: #94a3b8; }
+    .price-feature { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #cbd5e1; text-align: left; padding: 4px 0; }
+    .price-feature .check { color: #4ade80; font-weight: 700; }
+
+    /* LIGHT SLIDE */
+    .slide-light .card { background: #ffffff; border-color: #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .slide-light .card-title { color: #1e293b; }
+    .slide-light .card-body { color: #475569; }
+    .slide-light .badge-item { background: #f1f5f9; border-color: #e2e8f0; color: #475569; }
+    .slide-light .math-box { background: #f8fafc; border-color: #e2e8f0; }
+    .slide-light .math-row { color: #1e293b; border-color: #e2e8f0; }
+    .slide-light .math-highlight { background: #fef3c7; border-color: #fde68a; }
+
+    /* DIVIDER */
+    .divider { width: 48px; height: 3px; background: #fbbf24; border-radius: 2px; margin-bottom: 20px; }
+
+    /* STEP */
+    .step-row { display: flex; gap: 16px; align-items: flex-start; }
+    .step-num { width: 36px; height: 36px; background: #fbbf24; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #0f172a; flex-shrink: 0; }
+    .step-title { font-size: 17px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .step-desc { font-size: 14px; color: #94a3b8; line-height: 1.5; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .slide.active .anim { opacity: 0; animation: fadeUp 0.55s ease-out forwards; }
+    .slide.active .anim:nth-child(1) { animation-delay: 0.08s; }
+    .slide.active .anim:nth-child(2) { animation-delay: 0.16s; }
+    .slide.active .anim:nth-child(3) { animation-delay: 0.24s; }
+    .slide.active .anim:nth-child(4) { animation-delay: 0.32s; }
+    .slide.active .anim:nth-child(5) { animation-delay: 0.40s; }
+    .slide.active .anim:nth-child(6) { animation-delay: 0.48s; }
+
+    /* NO SELECT */
+    ::selection { background: rgba(251,191,36,0.3); }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="slide-deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <div class="slide slide-dark active" id="slide-1">
+      <div class="slide-content text-center">
+        <div class="eyebrow-slate mb-5 anim">For Law Firms &amp; Professional Services</div>
+        <h1 class="hero-title mb-6 anim">
+          Every document you file today<br>
+          <span class="gold-text">costs you nothing in 7 years.</span>
+        </h1>
+        <p class="slide-subtitle max-w-2xl mx-auto mb-10 anim">
+          Secure, compliant digital archive for legal documents. No expensive off-site storage. No searching through physical files. Just start today.
+        </p>
+        <div class="badge-row justify-center anim">
+          <div class="badge-item">⚖️ Law Firms</div>
+          <div class="badge-item">👨‍⚕️ Medical Practices</div>
+          <div class="badge-item">📊 Accountants</div>
+          <div class="badge-item">🏢 Financial Services</div>
+        </div>
+        <div class="mt-14 anim">
+          <p class="text-slate-500 text-sm">Press <kbd class="bg-slate-700 px-2 py-0.5 rounded text-xs">→</kbd> or <kbd class="bg-slate-700 px-2 py-0.5 rounded text-xs">Space</kbd> to navigate</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <div class="slide slide-dark" id="slide-2">
+      <div class="slide-content">
+        <div class="eyebrow mb-3 anim">The Problem</div>
+        <h2 class="section-title mb-2 anim">Every year, the burden grows.</h2>
+        <p class="body-text mb-8 anim">The law demands 7-year retention. You have no choice. But every box you file today costs you in storage, retrieval, and risk.</p>
+        <div class="grid-2 gap-5 anim">
+          <div class="card">
+            <div class="pain-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="card-title">7-Year Retention Burden</div>
+            <div class="card-body">The law mandates you keep every document for at least 7 years. That's not a choice — it's a compounding legal obligation.</div>
+          </div>
+          <div class="card">
+            <div class="pain-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
+            </div>
+            <div class="card-title">HK Office Space Costs</div>
+            <div class="card-body">Every box of files costs premium Hong Kong real estate. Over 7 years, physical storage quietly becomes a major overhead.</div>
+          </div>
+          <div class="card">
+            <div class="pain-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <div class="card-title">Retrieval is a Nightmare</div>
+            <div class="card-body">When you need a document urgently — for a case, client, or Law Society audit — physical archives are slow and error-prone.</div>
+          </div>
+          <div class="card">
+            <div class="pain-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="card-title">Compliance Risk</div>
+            <div class="card-body">Lost or damaged documents carry regulatory and reputational risk. The Law Society expects proper document stewardship.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: MATH -->
+    <div class="slide slide-dark" id="slide-3">
+      <div class="slide-content">
+        <div class="eyebrow mb-3 anim">The Cost of Inaction</div>
+        <h2 class="section-title mb-2 anim">The math is uncomfortable.</h2>
+        <p class="body-text mb-8 anim">A mid-size Hong Kong law firm generates thousands of new pages every year. Every single one joins the pile they must keep for 7 years.</p>
+        <div class="grid-2 gap-10 items-center">
+          <div class="math-box anim">
+            <div class="text-sm font-semibold text-slate-400 mb-4">Annual storage cost breakdown</div>
+            <div class="math-row"><span class="text-slate-400">Avg. cost to store 1 box/year in HK</span><span class="font-semibold">~HK$300</span></div>
+            <div class="math-row"><span class="text-slate-400">New pages per year (typical firm)</span><span class="font-semibold">~2,000</span></div>
+            <div class="math-row"><span class="text-slate-400">New boxes added per year</span><span class="font-semibold">~15</span></div>
+            <div class="math-row"><span class="text-slate-400">Year 1 cost (without LexVault)</span><span class="font-semibold">~HK$4,500</span></div>
+            <div class="math-row"><span class="text-slate-400">Year 7 cumulative cost</span><span class="font-semibold text-red-400">~HK$31,500</span></div>
+            <div class="math-highlight">
+              <span class="font-bold text-white text-sm">Total paid by Year 7</span>
+              <span class="font-black text-xl gold-text">HK$31,500+</span>
+            </div>
+          </div>
+          <div class="anim">
+            <div class="divider"></div>
+            <h3 class="text-2xl font-extrabold text-white mb-4 leading-tight">
+              Documents filed on LexVault<br>from today cost <span class="gold-text">HK$0</span><br>in Year 7.
+            </h3>
+            <p class="body-text mb-6 text-slate-300">Every document you file digitally from now on avoids the physical storage trap entirely. The longer you use LexVault, the more you save.</p>
+            <div class="inline-block bg-amber-900/40 border border-amber-600/40 text-amber-300 text-xs font-bold px-4 py-2 rounded-full">
+              Start today. Every day you wait, the pile grows.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: SOLUTION -->
+    <div class="slide slide-navy" id="slide-4">
+      <div class="slide-content text-center">
+        <div class="eyebrow mb-4 anim" style="color:#fde68a;">LexVault</div>
+        <h2 class="section-title mb-5 anim">
+          The simple shift that<br>
+          <span class="gold-text">eliminates storage costs forever.</span>
+        </h2>
+        <p class="slide-subtitle max-w-2xl mx-auto mb-10 anim">
+          Stop filing physically. Start filing digitally. We handle the rest — secure storage, compliance, retrieval, and legally-compliant destruction.
+        </p>
+        <div class="grid-3 gap-6 max-w-3xl mx-auto anim">
+          <div>
+            <div class="text-4xl font-black mb-3 gold-text">01</div>
+            <div class="step-title">File Digitally</div>
+            <div class="step-desc mt-1">Every new document goes straight into LexVault instead of a filing cabinet.</div>
+          </div>
+          <div>
+            <div class="text-4xl font-black mb-3 gold-text">02</div>
+            <div class="step-title">We Secure It</div>
+            <div class="step-desc mt-1">Encrypted, indexed, blockchain-verified. Accessible anywhere, anytime.</div>
+          </div>
+          <div>
+            <div class="text-4xl font-black mb-3 gold-text">03</div>
+            <div class="step-title">Destroy Free</div>
+            <div class="step-desc mt-1">At 7 years, we securely destroy. Zero storage costs for everything filed from today.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: FEATURES -->
+    <div class="slide slide-dark" id="slide-5">
+      <div class="slide-content">
+        <div class="eyebrow mb-3 anim">Key Features</div>
+        <h2 class="section-title mb-7 anim">Built for legal compliance.</h2>
+        <div class="grid-3 gap-5">
+          <div class="card anim">
+            <div class="feat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="card-title">Blockchain Verified</div>
+            <div class="card-body">Immutable audit trail. Chain of custody for every document. Tamper-proof records.</div>
+          </div>
+          <div class="card anim">
+            <div class="feat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div class="card-title">PDPO Compliant</div>
+            <div class="card-body">Full compliance with Hong Kong's Personal Data (Privacy) Ordinance. Data subject rights fully supported.</div>
+          </div>
+          <div class="card anim">
+            <div class="feat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div class="card-title">AI-Powered Search</div>
+            <div class="card-body">Ask questions in natural language. "Show me all 2023 supplier contracts with disputes." Semantic search, not just keywords.</div>
+          </div>
+          <div class="card anim">
+            <div class="feat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div class="card-title">Retention Calendar</div>
+            <div class="card-body">Automated alerts at the 7-year mark. One-click authorisation to destroy with full certificate.</div>
+          </div>
+          <div class="card anim">
+            <div class="feat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="card-title">Role-Based Access</div>
+            <div class="card-body">Partners, associates, paralegals — each sees only what they should. Full access logs for audits.</div>
+          </div>
+          <div class="card anim">
+            <div class="feat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <div class="card-title">Audit Reports</div>
+            <div class="card-body">Generate Law Society compliance reports in seconds. Full chain of custody and destruction certificates.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: WHO -->
+    <div class="slide slide-dark" id="slide-6">
+      <div class="slide-content">
+        <div class="eyebrow mb-3 anim">Target Market</div>
+        <h2 class="section-title mb-8 anim">Who LexVault is for.</h2>
+        <div class="grid-4 gap-5 mb-10">
+          <div class="vertical-card anim">
+            <div class="vertical-icon">⚖️</div>
+            <div class="vertical-name">Law Firms</div>
+            <div class="vertical-sub">Solicitors, barristers, consultants</div>
+          </div>
+          <div class="vertical-card anim">
+            <div class="vertical-icon">👨‍⚕️</div>
+            <div class="vertical-name">Medical Practices</div>
+            <div class="vertical-sub">Clinics, specialists (Cap. 586)</div>
+          </div>
+          <div class="vertical-card anim">
+            <div class="vertical-icon">📊</div>
+            <div class="vertical-name">Accountants</div>
+            <div class="vertical-sub">Audit files, tax records</div>
+          </div>
+          <div class="vertical-card anim">
+            <div class="vertical-icon">🏢</div>
+            <div class="vertical-name">Financial Services</div>
+            <div class="vertical-sub">IFA, asset managers, trusts</div>
+          </div>
+        </div>
+        <div class="badge-row anim">
+          <div class="badge-item">🇭🇰 Built for Hong Kong</div>
+          <div class="badge-item">🔒 PDPO Compliant</div>
+          <div class="badge-item">📜 Law Society Ready</div>
+          <div class="badge-item">☁️ Cloud + Offline Mode</div>
+          <div class="badge-item">🔗 Blockchain Verified</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: PRICING -->
+    <div class="slide slide-dark" id="slide-7">
+      <div class="slide-content">
+        <div class="eyebrow mb-3 anim">Pricing</div>
+        <h2 class="section-title mb-8 anim">Straightforward. No surprises.</h2>
+        <div class="grid-3 gap-5 max-w-4xl mx-auto">
+          <div class="price-card anim">
+            <div class="price-name">Starter</div>
+            <div class="price-sub">Sole practitioners &amp; boutique</div>
+            <div class="price-amount">HK$800<span class="price-period">/mo</span></div>
+            <div class="mt-4 mb-5" style="border-top: 1px solid #334155;"></div>
+            <div class="price-feature"><span class="check">✓</span> Up to 500 docs/month</div>
+            <div class="price-feature"><span class="check">✓</span> Up to 3 team members</div>
+            <div class="price-feature"><span class="check">✓</span> Blockchain audit trail</div>
+            <div class="price-feature"><span class="check">✓</span> Retention calendar</div>
+            <div class="price-feature"><span class="check">✓</span> Email support</div>
+            <div class="mt-5 pt-3" style="border-top: 1px solid #334155;">
+              <div class="w-full py-2.5 rounded-lg text-center text-sm font-bold bg-slate-700 text-slate-200 cursor-pointer">Get Started</div>
+            </div>
+          </div>
+          <div class="price-card popular anim">
+            <div class="eyebrow mb-1" style="color:#fde68a;">Most Popular</div>
+            <div class="price-name text-white">Professional</div>
+            <div class="price-sub" style="color:#93c5fd;">Growing practices &amp; small firms</div>
+            <div class="price-amount gold-text">HK$2,200<span class="price-period" style="color:#93c5fd;">/mo</span></div>
+            <div class="mt-4 mb-5" style="border-top: 1px solid rgba(255,255,255,0.15);"></div>
+            <div class="price-feature" style="color:#e2e8f0;"><span class="check">✓</span> Up to 5,000 docs/month</div>
+            <div class="price-feature" style="color:#e2e8f0;"><span class="check">✓</span> Up to 15 team members</div>
+            <div class="price-feature" style="color:#e2e8f0;"><span class="check">✓</span> Full-text search + AI</div>
+            <div class="price-feature" style="color:#e2e8f0;"><span class="check">✓</span> Priority support + onboarding</div>
+            <div class="price-feature" style="color:#e2e8f0;"><span class="check">✓</span> Destruction certificates</div>
+            <div class="mt-5 pt-3" style="border-top: 1px solid rgba(255,255,255,0.15);">
+              <div class="w-full py-2.5 rounded-lg text-center text-sm font-bold cursor-pointer" style="background:#D97706;color:white;">Get Started</div>
+            </div>
+          </div>
+          <div class="price-card anim">
+            <div class="price-name">Enterprise</div>
+            <div class="price-sub">Mid-size firms &amp; groups</div>
+            <div class="price-amount text-slate-300">Custom</div>
+            <div class="mt-4 mb-5" style="border-top: 1px solid #334155;"></div>
+            <div class="price-feature"><span class="check">✓</span> Unlimited documents</div>
+            <div class="price-feature"><span class="check">✓</span> Unlimited team members</div>
+            <div class="price-feature"><span class="check">✓</span> Dedicated account manager</div>
+            <div class="price-feature"><span class="check">✓</span> SLA + custom integrations</div>
+            <div class="price-feature"><span class="check">✓</span> On-premise option</div>
+            <div class="mt-5 pt-3" style="border-top: 1px solid #334155;">
+              <div class="w-full py-2.5 rounded-lg text-center text-sm font-bold bg-slate-700 text-slate-200 cursor-pointer">Contact Us</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 8: CTA -->
+    <div class="slide slide-navy" id="slide-8">
+      <div class="slide-content text-center">
+        <div class="eyebrow mb-5 anim" style="color:#fde68a;">The Ask</div>
+        <h2 class="section-title mb-5 anim">
+          Start today.<br>
+          <span class="gold-text">In 7 years, it's free.</span>
+        </h2>
+        <p class="slide-subtitle max-w-xl mx-auto mb-10 anim">
+          Every document you add from today costs nothing to store when the retention period expires. The only bad time to start is tomorrow.
+        </p>
+        <div class="grid-3 gap-6 max-w-2xl mx-auto mb-10 anim">
+          <div class="text-center">
+            <div class="text-3xl mb-2">🚫</div>
+            <div class="text-sm font-semibold">No credit card</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl mb-2">🔒</div>
+            <div class="text-sm font-semibold">No lock-in</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl mb-2">⚡</div>
+            <div class="text-sm font-semibold">Setup in 30 min</div>
+          </div>
+        </div>
+        <a class="inline-block px-10 py-4 rounded-xl font-bold text-lg anim" style="background:#D97706;color:white;" href="mailto:hello@lexvault.hk?subject=LexVault%20Free%20Trial">Start Your Free Trial →</a>
+        <p class="mt-6 text-sm anim" style="color:#93c5fd;">hello@lexvault.hk · lexvault.hk · Hong Kong</p>
+      </div>
+    </div>
+
+  </div><!-- /.slide-deck -->
+
+  <div class="nav-controls">
+    <button class="nav-btn" onclick="prevSlide()">←</button>
+    <span class="slide-counter"><span id="current">1</span> / <span id="total">8</span></span>
+    <button class="nav-btn" onclick="nextSlide()">→</button>
+  </div>
+
+  <script>
+    let current = 1;
+    const total = document.querySelectorAll('.slide').length;
+    document.getElementById('total').textContent = total;
+
+    function showSlide(n) {
+      if (n < 1) n = 1;
+      if (n > total) n = total;
+      current = n;
+      document.querySelectorAll('.slide').forEach((s, i) => {
+        s.classList.toggle('active', i === n - 1);
+      });
+      document.getElementById('current').textContent = n;
+      document.getElementById('progressBar').style.width = (n / total * 100) + '%';
+    }
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-controls')) nextSlide();
+    });
+    showSlide(1);
+  </script>
+</body>
+</html>
