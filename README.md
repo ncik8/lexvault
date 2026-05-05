@@ -1,14 +1,14 @@
-# LexVault — Pitch Deck
+# LegalVaults — Pitch Deck
 
 > Secure, compliant digital archive for Hong Kong law firms and professional services.
 
-**Live:** [lexvault.vercel.app](https://lexvault.vercel.app)
+**Live:** [legalvaults.com](https://legalvaults.com)
 
 ---
 
 ## What is this?
 
-LexVault is an interactive pitch deck presenting a SaaS product for law firms and professional services in Hong Kong.
+LegalVaults is an interactive pitch deck presenting a SaaS product for law firms and professional services in Hong Kong.
 
 **The pitch:** Every document you file today costs you nothing in 7 years. No more expensive off-site storage. No more searching through physical files.
 
@@ -21,7 +21,7 @@ LexVault is an interactive pitch deck presenting a SaaS product for law firms an
 - 📊 **Progress bar** — shows position in the deck
 - 📱 **Responsive** — works on mobile, tablet, and desktop
 
-## For LexVault Users
+## For LegalVaults Users
 
 Open the live site → full screen (F11) → present!
 
@@ -47,7 +47,7 @@ Open the live site → full screen (F11) → present!
 
 ```bash
 # Clone
-git clone https://github.com/ncik8/lexvault.git
+git clone https://github.com/ncik8/legalvaults.git
 
 # Open in browser
 open index.html
@@ -59,16 +59,16 @@ open index.html
 
 1. Fork or import this repo to GitHub
 2. Connect to [Vercel](https://vercel.com)
-3. Import the `lexvault` repository
+3. Import the `legalvaults` repository
 4. Vercel auto-detects static site — click **Deploy**
 
-Your deck will be live at `https://lexvault.vercel.app` (or your custom domain).
+Your deck will be live at `https://legalvaults.vercel.app` (or your custom domain).
 
 ---
 
 ## Product Overview
 
-**LexVault** addresses the document retention burden faced by Hong Kong law firms and professional services.
+**LegalVaults** addresses the document retention burden faced by Hong Kong law firms and professional services.
 
 ### The Problem
 - Legal documents must be retained for **7 years minimum**
@@ -77,7 +77,7 @@ Your deck will be live at `https://lexvault.vercel.app` (or your custom domain).
 - Compliance risk from lost or damaged documents
 
 ### The Solution
-1. **File digitally** from today — every new document goes into LexVault
+1. **File digitally** from today — every new document goes into LegalVaults
 2. **We secure it** — encrypted, blockchain-verified, PDPO compliant
 3. **Destroy free** — at 7 years, legally-compliant destruction at zero cost
 
@@ -88,6 +88,7 @@ Your deck will be live at `https://lexvault.vercel.app` (or your custom domain).
 - Financial Services (IFA, asset managers, trusts)
 
 ### Pricing
+
 | Plan | Price |
 |------|-------|
 | Starter | HK$800/mo |
@@ -106,6 +107,6 @@ Your deck will be live at `https://lexvault.vercel.app` (or your custom domain).
 
 ## Contact
 
-**Email:** hello@lexvault.hk
-**Web:** lexvault.hk
+**Email:** hello@legalvaults.com
+**Web:** legalvaults.com
 **Location:** Hong Kong
